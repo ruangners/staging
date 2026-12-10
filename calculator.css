@@ -1,0 +1,62 @@
+.calc-group,.calc-card{--ac-accent:#078b8b}.calc-category{margin:1.25rem 0 .6rem}.calc-split{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:1rem;align-items:start}.calc-form,.calc-output{min-width:0;padding:1rem;border:1px solid var(--border,#d5dfe8);border-radius:14px}.calc-output{background:var(--preview-card,#e4ecf2);position:sticky;top:1rem;overflow-wrap:anywhere}.calc-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-bottom:1rem}.calc-fields:not(:has(>:nth-child(4))){grid-template-columns:1fr}.calc-field{display:grid;gap:.35rem;min-width:0}.calc-field input,.calc-field select{min-width:0;width:100%}.calc-value{font-weight:800;font-size:1.65rem;color:var(--primary,#0967b8);margin:.65rem 0;overflow-wrap:anywhere}.calc-detail pre{font-family:inherit;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--preview-inner,#dce7ef);padding:.8rem;border-radius:10px}.calc-confirm{border-top:1px solid var(--border,#ccd9e3);margin-top:1rem;padding-top:1rem}.calc-scoretable{border-bottom:1px solid var(--border,#d5dfe8);padding:.5rem 0}.calc-scoretable div{padding:.3rem 0}.calc-context{padding:.5rem;border-left:3px solid #078b8b}.calc-shortcut{margin:.3rem 0 .6rem;font-size:.85em}.dark .calc-output{background:#233749}.dark .calc-detail pre{background:#172b3b}.dark .calc-value{color:#9cd4ff}@media(max-width:1049px){.calc-split{grid-template-columns:1fr}.calc-output{position:static}}@media(max-width:650px){.calc-fields{grid-template-columns:1fr}.calc-form,.calc-output{padding:.7rem}.calc-detail button{white-space:normal}}
+
+/* RC14 R2 — RME-inspired clinical density, preserving the RN shell. */
+:root{--choice-active:#65a30d;--favorite-filled:#ffd600;--favorite-edge:#886600;--tab-track:#edf1f4;--tab-ink:#17374f}
+.dark{--choice-active:#a3e635;--favorite-edge:#ffd600;--tab-track:#233749;--tab-ink:#d8e6ef}
+#app button[data-cmd="favorite"][aria-pressed=true],#app .ac-star[aria-pressed=true]{color:var(--favorite-filled);text-shadow:0 0 1px var(--favorite-edge),0 1px 1px var(--favorite-edge);}
+#app .hero-favorite[aria-pressed=true]{color:var(--blue);text-shadow:none}
+#app .hero-favorite .favorite-mark{color:var(--favorite-filled);text-shadow:0 0 1px var(--favorite-edge),0 1px 1px var(--favorite-edge)}
+#app input[type=radio],#app input[type=checkbox]{accent-color:var(--choice-active)}
+#app .ac-group,#app .ac-topic-card,#app .diagnosis-card{border-radius:8px;padding:10px 12px;box-shadow:0 1px 3px #1236500a}
+#app .diagnosis-grid .diagnosis-card{min-height:0}
+#app .ac-group p,#app .ac-topic-card p{font-size:.83rem;line-height:1.4;margin:.2rem 0}
+#app .ac-group h3,#app .ac-topic-card h3,#app .diagnosis-card h3{font-size:1rem;line-height:1.3;margin:.2rem 0}
+#app .ac-grid,#app .diagnosis-grid{gap:10px}
+#app .live-editor>.section,#app .live-editor>.card,#app .calc-form,#app .calc-output,#app .calc-detail,#app .ac-reader{border-radius:8px;padding:12px 16px;box-shadow:0 1px 3px #1236500a}
+#app .ac-tabs,#app .mode{background:var(--tab-track);border:1px solid var(--line);border-radius:6px;padding:4px;gap:4px}
+#app .ac-tabs button,#app .mode button{border:1px solid transparent;background:transparent;color:var(--tab-ink);border-radius:4px;box-shadow:none}
+#app .ac-tabs button[aria-pressed=true],#app .mode button.active-mode{background:var(--card);color:var(--blue);border-color:var(--line);box-shadow:0 1px 3px #12365015}
+#app .sticky-tabs button[data-cmd=jump]{border-radius:5px}
+#app .calc-fields{gap:12px 16px;align-items:start}
+#app .calc-fields:has(.calc-scored){grid-template-columns:minmax(0,1fr)}
+#app .calc-fields:has(.calc-duration){grid-template-columns:repeat(2,minmax(0,1fr))}
+#app .calc-duration,#app .calc-scored{margin:0;min-width:0;padding:0;border:0}
+#app .calc-duration legend,#app .calc-scored legend{font-weight:650;margin:0 0 .35rem;padding:0}
+#app .calc-duration>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#app .calc-duration .calc-field>span{font-size:.8rem;color:var(--muted)}
+#app .calc-score-grid{width:100%;border-collapse:collapse;font-size:.9rem;line-height:1.4;table-layout:fixed}
+#app .calc-score-grid th,#app .calc-score-grid td{border:1px solid var(--line);padding:0;text-align:left;vertical-align:middle;overflow-wrap:anywhere}
+#app .calc-score-grid th{background:var(--tab-track);padding:6px 10px;font-weight:650}
+#app .calc-score-grid th:last-child,#app .calc-score-grid td:last-child{width:64px;text-align:center}
+#app .calc-score-grid td label{display:flex;align-items:center;gap:9px;margin:0;padding:6px 10px;min-height:34px;cursor:pointer;font-weight:400}
+#app .calc-score-grid input[type=radio]{flex:none;width:16px;height:16px;min-height:0;margin:0}
+#app .calc-score-grid tr.selected{background:var(--preview-inner,#e3ebf2)}
+#app .calc-score-grid tr.selected td:last-child{font-weight:700}
+#app .calc-detail .ac-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(min-width:1050px){#app .live-editor input:not([type=checkbox]):not([type=radio]),#app .live-editor select,#app .calc-field input,#app .calc-field select{min-height:36px;padding:6px 10px;border-radius:5px}#app .live-editor button,#app .calc-detail button,#app .ac-tabs button,#app .mode button{min-height:36px;padding-block:5px;border-radius:5px}#app .live-editor .assessment-fields{row-gap:10px}#app .live-editor .action{padding-block:8px}}
+@media(min-width:1550px){#app .ac-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:2100px){#app .ac-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:650px){#app .calc-fields:has(.calc-duration){grid-template-columns:minmax(0,1fr)}#app .calc-score-grid td label{min-height:44px}#app .calc-detail button,#app .ac-tabs button,#app .mode button{min-height:44px}#app .calc-form,#app .calc-output{padding:10px}#app .calc-score-grid th:last-child,#app .calc-score-grid td:last-child{width:48px}}
+#app .sticky-tabs{border-radius:7px;background:var(--tab-track);padding:5px}
+#app .sticky-tabs button[data-cmd=jump]{background:var(--card);border-color:var(--line)}
+#app .assess-group>summary{padding-block:8px}
+@media(min-width:1550px){#app .diagnosis-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:2100px){#app .diagnosis-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:650px){#app .assess-group>summary{min-height:44px}}
+
+/* RC15 R6: compact nine-card catalog, optional laboratory inputs */
+.calc-main-grid{margin-top:12px;row-gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}.calc-advanced{grid-column:1/-1;border:1px solid var(--line,#cbd5e1);border-radius:6px;padding:10px}.calc-advanced summary{cursor:pointer;font-weight:600}.calc-advanced>p{font-size:.9em;margin:8px 0}.calc-advanced .calc-fields{margin-top:8px}@media(max-width:950px){.calc-main-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.calc-main-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* RC15 R6: align input bottoms on a shared row, optional duration. */
+#app .calc-fields:has(.calc-duration){align-items:end;row-gap:16px;column-gap:16px}
+#app .calc-duration{position:relative;margin:0;padding:0;border:0;min-width:0}
+#app .calc-duration legend{font-size:inherit;margin:0 0 2px;padding:0}
+#app .calc-duration .calc-field{margin:0;gap:4px}
+#app .calc-fields:has(.calc-duration)>.calc-field{margin:0;gap:4px}
+#app .calc-duration-hint{display:block;position:absolute;top:100%;left:0;font-size:.72rem;color:var(--muted);line-height:1.3;margin-top:2px}
+#app .calc-fields:has(.calc-duration){row-gap:26px}
+#app .calc-fields:has(.calc-duration){margin-bottom:1.5rem}
+#app .blood-labs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin:12px 0}
+#app .blood-lab{min-width:0;border:1px solid var(--line);padding:10px;border-radius:6px}
+#app .blood-lab .support-card{margin-top:8px;min-width:0}
+@media(max-width:750px){#app .blood-labs{grid-template-columns:1fr}#app .calc-duration-hint{position:static}#app .calc-fields:has(.calc-duration){row-gap:12px}}

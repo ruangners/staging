@@ -1,0 +1,13 @@
+/* R3: compact clinical spacing; preserve core layout and clinical content. */
+#demo-notice:not([hidden]){position:absolute!important;width:1px;height:1px;min-height:0;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.release-indicator{display:flex;flex-direction:column;align-items:center;gap:2px;flex:none}.release-caption{font-size:.65rem;color:var(--muted);white-space:nowrap;line-height:1.2}
+#app .library-filters{display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:stretch;gap:4px;margin:10px 0 14px;padding:4px;width:100%;box-sizing:border-box}
+#app .library-filters button{flex:0 1 auto;width:auto;min-height:36px;padding:5px 15px;font-size:.9rem;white-space:normal}
+#app .global-recent .card{margin:0;padding:8px 12px;min-height:0;display:flex;align-items:center;gap:8px;box-sizing:border-box}
+#app .global-recent .card>div{min-width:0;flex:1}#app .global-recent .card h3{font-size:.94rem;line-height:1.3;margin:2px 0}#app .global-recent .card small{font-size:.75rem;line-height:1.35;display:block}#app .global-recent .card button{min-height:36px;min-width:36px;padding:5px;flex:none}
+#app .clinical-grid,#app .live-editor .clinical-grid{row-gap:4px;align-items:start}
+#app .clinical-grid>label.check,#app .clinical-grid .plan-row label.check,#app .clinical-grid .indicator label.check,#app .assessment-fields label.check,#app .instrument-fields label.check,#app .review-criterion{margin:0;padding:4px 0;min-height:30px;height:auto;align-items:flex-start;line-height:1.4}
+#app .clinical-grid .indicator,#app .clinical-grid .plan-row{margin:0;padding:3px 0;min-height:0;height:auto;align-self:start}
+#app .clinical-grid .indicator .check{margin:0}#app .clinical-grid .item-example{margin-top:3px}#app .accordion-body{padding-block:8px 10px}#app .accordion-finish{margin-top:10px}
+#app .clinical-grid + h3,#app .accordion-body h3{margin-block:14px 6px}#app .live-editor .action{margin-block:5px;padding-block:7px}#app .calc-score-grid td label{min-height:32px;padding-block:4px}
+@media(max-width:750px){#app .library-filters button{flex:1 1 auto;min-height:44px;padding:5px 7px}#app .clinical-grid>label.check,#app .clinical-grid .plan-row label.check,#app .clinical-grid .indicator label.check,#app .assessment-fields label.check,#app .instrument-fields label.check,#app .review-criterion,#app .calc-score-grid td label{min-height:44px;align-items:center}#app .global-recent .card button{min-height:44px;min-width:44px}}
