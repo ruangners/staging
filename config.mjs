@@ -1,3 +1,3 @@
-export const APP_CONFIG=Object.freeze({version:'V2',environment:'STAGING',buildId:'f27068594909e582',basePath:'/staging/'});
+export const APP_CONFIG=Object.freeze({version:'V2',environment:'STAGING',buildId:'2db1076a8382749f',basePath:'/staging/'});
 export function canCopy(config,gate){return !!gate && ['QA','STAGING'].includes(config?.environment) && gate.qaOnly===true && gate.clipboardBlocked===false;}
 export function releasePresentation(config=APP_CONFIG,gate){const env=['QA','STAGING','PRODUCTION'].includes(config?.environment)?config.environment:'INVALID';const allowed=canCopy(config,gate);return {label:env==='STAGING'?'V2 Staging':(config?.version||'Ruang Ners')+' · '+(env==='PRODUCTION'?'PRODUKSI TERKUNCI':env),notice:'MODE '+env+' '+(config?.version||'')+' · Data fiktif saja. Materi belum disahkan; '+(allowed?'clipboard aktif untuk pengujian':'clipboard dinonaktifkan')+'. Bukan untuk pasien atau RME nyata.'};}

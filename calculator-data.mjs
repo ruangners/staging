@@ -52,7 +52,7 @@ export const tools=[
     "id": "drip",
     "group": "infusion",
     "name": "Cari tetesan",
-    "description": "Mengestimasi kecepatan infus gravitasi dari volume, faktor tetes dan waktu.",
+    "description": "Menghitung kecepatan infus gravitasi dari volume, faktor tetes dan waktu.",
     "formula": "TPM = volume (mL) × faktor tetes (tetes/mL) ÷ waktu (menit).",
     "limit": "Gunakan hanya volume dan durasi sesuai instruksi terapi. Verifikasi faktor tetes pada label set, pembulatan dan laju aktual; bukan rekomendasi pemberian obat.",
     "refs": [
@@ -125,7 +125,7 @@ export const tools=[
     "id": "volume",
     "group": "infusion",
     "name": "Cari volume",
-    "description": "Mengestimasi cairan yang mengalir selama durasi tertentu.",
+    "description": "Menghitung volume cairan berdasarkan laju tetes dan durasi.",
     "formula": "Volume (mL) = TPM × waktu (menit) ÷ faktor tetes.",
     "limit": "Gunakan hanya volume dan durasi sesuai instruksi terapi. Verifikasi faktor tetes pada label set, pembulatan dan laju aktual; bukan rekomendasi pemberian obat.",
     "refs": [
@@ -198,7 +198,7 @@ export const tools=[
     "id": "duration",
     "group": "infusion",
     "name": "Cari waktu habis",
-    "description": "Mengestimasi durasi dari volume tersisa dan tetesan.",
+    "description": "Menghitung durasi dari volume tersisa dan laju tetes.",
     "formula": "Waktu (menit) = volume × faktor tetes ÷ TPM.",
     "limit": "Gunakan hanya volume dan durasi sesuai instruksi terapi. Verifikasi faktor tetes pada label set, pembulatan dan laju aktual; bukan rekomendasi pemberian obat.",
     "refs": [
@@ -685,9 +685,9 @@ export const tools=[
     "id": "osm",
     "group": "osm",
     "name": "Osmolalitas serum",
-    "description": "Estimasi osmolalitas total dan efektif (tonisitas).",
-    "formula": "Efektif = 2Na + glukosa/18; total = efektif + BUN/2,8 atau ureum/6 (mg/dL). Gap = nilai terukur − estimasi total.",
-    "limit": "Gunakan natrium terukur (mmol/L), glukosa dan BUN/ureum mg/dL. Perkiraan bukan hasil pengukuran laboratorium; tidak menilai solut lain atau terapi.",
+    "description": "Menghitung osmolalitas total dan efektif (tonisitas).",
+    "formula": "Efektif = 2Na + glukosa/18; total = efektif + BUN/2,8 atau ureum/6 (mg/dL). Gap = nilai terukur − osmolalitas total hitung.",
+    "limit": "Gunakan natrium terukur (mmol/L), glukosa dan BUN/ureum mg/dL. Hasil hitung bukan hasil pengukuran laboratorium; tidak menilai solut lain atau terapi.",
     "refs": [
       {
         "title": "Osmometer — NCBI Bookshelf, Smithline-Gardner formula",
@@ -840,9 +840,9 @@ export const tools=[
     "id": "map",
     "group": "map",
     "name": "Mean Arterial Pressure",
-    "description": "Estimasi rata-rata tekanan arteri dalam satu siklus jantung.",
+    "description": "Menghitung rata-rata tekanan arteri dari tekanan darah sistolik dan diastolik.",
     "formula": "MAP = (SBP + 2 × DBP) ÷ 3.",
-    "limit": "Estimasi, terutama pada frekuensi jantung biasa; tidak menggantikan pengukuran hemodinamik atau target individual.",
+    "limit": "MAP hitung merupakan pendekatan, terutama pada frekuensi jantung biasa; tidak menggantikan pengukuran hemodinamik atau target individual.",
     "refs": [
       {
         "title": "DeMers & Wachs. Physiology, Mean Arterial Pressure",
@@ -881,7 +881,7 @@ export const tools=[
     "id": "bmi",
     "group": "bmi",
     "name": "IMT Asia-Pasifik",
-    "description": "Mengestimasi status berat badan relatif terhadap tinggi badan pada dewasa.",
+    "description": "Menghitung indeks massa tubuh dewasa berdasarkan berat dan tinggi badan.",
     "formula": "IMT = BB (kg) ÷ TB (m)². <18,5 kurang; 18,5–<23 normal; 23–<25 overweight; 25–<30 obesitas I; ≥30 obesitas II.",
     "limit": "Versi Asia-Pacific 2000, bukan batas global WHO. Tidak sesuai untuk anak atau kehamilan; edema/asites dan komposisi tubuh dapat mengganggu interpretasi.",
     "refs": [
@@ -925,10 +925,10 @@ export const tools=[
   {
     "id": "douglas",
     "group": "douglas",
-    "name": "Douglas — estimasi per shift",
-    "description": "Mengestimasi kebutuhan perawat berdasarkan jumlah pasien pada tiga tingkat ketergantungan yang sudah dinilai.",
+    "name": "Douglas — kebutuhan per shift",
+    "description": "Menghitung kebutuhan perawat berdasarkan jumlah pasien pada tiga tingkat ketergantungan yang sudah dinilai.",
     "formula": "Pagi = 0,17M + 0,27P + 0,36T; sore = 0,14M + 0,15P + 0,30T; malam = 0,07M + 0,10P + 0,20T.",
-    "limit": "Estimasi per shift, bukan formasi pegawai. Minimal 1–2 jam/24 jam (dominan mandiri, bantuan terbatas); partial 3–4 jam (bantuan sebagian ADL, pengawasan lebih sering); total 5–6 jam (bantuan sebagian besar/seluruh ADL dan pemantauan intensif). Petugas menentukan kategori dari penilaian klinis, bukan satu indikator atau skor Barthel. Pembulatan ke atas per shift ditampilkan sebagai simulasi kebutuhan bilangan utuh, bukan standar staffing; sesuaikan acuity, kompetensi, beban tidak langsung dan kebijakan unit.",
+    "limit": "Hasil perhitungan per shift, bukan formasi pegawai. Minimal 1–2 jam/24 jam (dominan mandiri, bantuan terbatas); partial 3–4 jam (bantuan sebagian ADL, pengawasan lebih sering); total 5–6 jam (bantuan sebagian besar/seluruh ADL dan pemantauan intensif). Petugas menentukan kategori dari penilaian klinis, bukan satu indikator atau skor Barthel. Pembulatan ke atas per shift ditampilkan sebagai simulasi kebutuhan bilangan utuh, bukan standar staffing; sesuaikan acuity, kompetensi, beban tidak langsung dan kebijakan unit.",
     "refs": [
       {
         "title": "Panduan pengkajian manajemen keperawatan — LMS SPADA",
