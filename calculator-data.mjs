@@ -981,4 +981,6 @@ export const tools=[
 ];
 groups.push(...enhancementGroups);
 tools.push(...enhancementTools);
+export const infusionFluids=['NaCl 0,9%','Ringer Laktat (RL)','D5%','D5% ½ NS','D5% NS','NaCl 0,45%','Ringer Asetat (RA)','Lainnya'];
+for(const t of tools.filter(t=>t.group==='infusion'))t.fields.unshift({key:'fluid',label:'Jenis cairan',type:'select',optional:true,options:infusionFluids.map(x=>[x,x])},{key:'fluidOther',label:'Nama cairan lainnya',type:'text',when:['fluid','Lainnya']});
 export const byTool=id=>tools.find(t=>t.id===id);

@@ -1,8 +1,8 @@
-// Source metadata verified; listening by clinical reviewer pending.
+// Educational recordings, labeled according to the original source metadata.
 export const approvedAudio=Object.freeze([
   {
-    "name": "Vesikuler",
-    "displayName": "Suara napas normal (kandidat vesikuler)",
+    "name": "Suara napas normal",
+    "displayName": "Suara napas normal",
     "id": "M_N_RLA",
     "recording": "Manekin klinis; label dataset: Normal",
     "credit": "Yasaman Torabi, Shahram Shirani, James P. Reilly — HLS-CMDS",
