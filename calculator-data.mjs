@@ -1,3 +1,4 @@
+import {enhancementGroups,enhancementTools} from './enhancement-data.mjs';
 // RC15 R6 — active calculator definitions only. Original educational summaries.
 export const groups=[
   [
@@ -978,4 +979,6 @@ export const tools=[
     "review": "Rujukan pembelajaran manajemen keperawatan; bukan standar jumlah minimal legal atau otomatis."
   }
 ];
+groups.push(...enhancementGroups);
+tools.push(...enhancementTools);
 export const byTool=id=>tools.find(t=>t.id===id);

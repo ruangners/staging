@@ -1,3 +1,4 @@
+import {balance,strength} from './enhancement-engine.mjs';
 import {byTool} from './calculator-data.mjs';
 export const visibleFields=(t,v)=>t.fields.filter(f=>!f.when||v[f.when[0]]===f.when[1]);
 const fail=error=>({ok:false,error});
@@ -20,6 +21,7 @@ export const ABG_CO2_SOLUBILITY=0.03; // mmol/L/mmHg, Henderson–Hasselbalch
 export const ABG_PH_QA_TOLERANCE=0.06; // pH units; app input consistency only, not a Merck clinical threshold
 export const calculatedPH=(co2,hco3)=>6.1+Math.log10(hco3/(ABG_CO2_SOLUBILITY*co2));
 export function calculate(id,raw={}){
+ if(id==='balance')return balance(raw);if(id==='strength')return strength(raw);
  const t=byTool(id);if(!t||t.status!=='qa')return fail('Instrumen belum tersedia untuk pengujian.');
  const v={};for(const f of visibleFields(t,raw)){const x=raw[f.key];if(x===undefined||x===null||String(x).trim()===''){if(f.optional)continue;return fail('Lengkapi '+f.label+'.');}if(f.type==='select'){if(!f.options.some(o=>o[0]===String(x)))return fail('Pilihan tidak valid: '+f.label);v[f.key]=String(x);}else{const s=String(x).trim().replace(',','.');if(!/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(s))return fail('Angka tidak valid: '+f.label);const a=Number(s);if(!Number.isFinite(a)||a<f.min||a>f.max||(f.step===1&&!Number.isInteger(a)))return fail('Nilai di luar batas input: '+f.label);v[f.key]=a;}}
  const {volume,hours,minutes,drops,factor}=v, duration=(hours||0)*60+(minutes||0);let a,b,detail;

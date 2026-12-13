@@ -1,5 +1,5 @@
 export const reminderData={
-  "intervalMinutes": 5,
+  "intervalMinutes": 3,
   "messages": [
     {
       "id": "pn-01",

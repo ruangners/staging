@@ -36,7 +36,7 @@
 @media(min-width:1050px){#app .live-editor input:not([type=checkbox]):not([type=radio]),#app .live-editor select,#app .calc-field input,#app .calc-field select{min-height:36px;padding:6px 10px;border-radius:5px}#app .live-editor button,#app .calc-detail button,#app .ac-tabs button,#app .mode button{min-height:36px;padding-block:5px;border-radius:5px}#app .live-editor .assessment-fields{row-gap:10px}#app .live-editor .action{padding-block:8px}}
 @media(min-width:1550px){#app .ac-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:2100px){#app .ac-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:650px){#app .calc-fields:has(.calc-duration){grid-template-columns:minmax(0,1fr)}#app .calc-score-grid td label{min-height:44px}#app .calc-detail button,#app .ac-tabs button,#app .mode button{min-height:44px}#app .calc-form,#app .calc-output{padding:10px}#app .calc-score-grid th:last-child,#app .calc-score-grid td:last-child{width:48px}}
+@media(max-width:650px){#app .calc-fields:has(.calc-duration){grid-template-columns:minmax(0,1fr)}#app .calc-score-grid td label{min-height:44px}#app .calc-detail button,#app .ac-tabs button,#app .mode button{min-height:44px}#app .calc-form,#app .calc-output{padding:10px}#app .calc-score-grid th:last-child,#app .calc-score-grid td:last-child{width:64px;padding-inline:6px;white-space:nowrap;overflow-wrap:normal;word-break:normal}}
 #app .sticky-tabs{border-radius:7px;background:var(--tab-track);padding:5px}
 #app .sticky-tabs button[data-cmd=jump]{background:var(--card);border-color:var(--line)}
 #app .assess-group>summary{padding-block:8px}
@@ -60,3 +60,4 @@
 #app .blood-lab{min-width:0;border:1px solid var(--line);padding:10px;border-radius:6px}
 #app .blood-lab .support-card{margin-top:8px;min-width:0}
 @media(max-width:750px){#app .blood-labs{grid-template-columns:1fr}#app .calc-duration-hint{position:static}#app .calc-fields:has(.calc-duration){row-gap:12px}}
+#app .calc-toggle{display:flex;align-items:center;gap:8px;grid-column:1/-1;min-height:44px}#app .calc-toggle input{width:auto;min-width:18px;min-height:18px}

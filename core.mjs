@@ -1,3 +1,4 @@
+import {validTime} from './time-input.mjs';
 export const groups=['Observasi','Terapeutik','Edukasi','Kolaborasi'];
 export const types=['aktual','risiko','promosi'];
 export const clean=s=>String(s??'').trim();
@@ -24,13 +25,13 @@ const fragment=v=>{const t=clean(v).replace(/[.,;]+$/,'');return /^[A-ZÀ-ÖØ-�
 const joinClinical=xs=>xs.length<2?xs[0]||'':xs.length===2?xs.join(' dan '):xs.slice(0,-1).join(', ')+', dan '+xs.at(-1);
 export function diagnosisText(d,{causes=[],signs=[],extra='',specialization='',topic=''}={}){const spec=d.specializations?.find(x=>x.label===specialization);if(d.specializations?.length&&!spec)return '';if(d.topicRequired&&!oneLine(topic))return '';const name=d.topicRequired?`${d.name} tentang ${oneLine(topic)}`:spec?`${d.name}: ${spec.label.toLocaleLowerCase('id-ID')}`:d.name;const actualSigns=spec?signs.map(x=>x===d.specializationEvidence?spec.evidence:x):signs;const c=causes.map(fragment).filter(Boolean),s=[...actualSigns,extra].map(fragment).filter(Boolean);if(d.type==='risiko')return c.length?`${name} dibuktikan dengan faktor risiko ${joinClinical(c)}.`:'';if(d.type==='promosi')return s.length?`${name} dibuktikan dengan ${joinClinical(s)}.`:'';return c.length&&s.length?`${name} berhubungan dengan ${joinClinical(c)} dibuktikan dengan ${joinClinical(s)}.`:''}
 export function validResponse(s){return !!clean(s)&&!/(…|\.{3}|\[.*?\]|_{2,})/.test(s)}
-export function actionsFor(c,d){return d.interventions.flatMap(k=>c.interventions[k].actions.map(a=>({...a,intervention:c.interventions[k].name}))).filter((a,i,arr)=>arr.findIndex(b=>a.id===b.id)===i)}
+export function actionsFor(c,d){const seen=new Set();return d.interventions.flatMap(k=>c.interventions[k].actions.map(a=>({...a,intervention:c.interventions[k].name}))).filter(a=>{if(seen.has(a.id))return false;seen.add(a.id);return true})}
 // One ordered row list is the sole source of both numbered outputs.
 export const oneLine=s=>clean(s).replace(/\s+/g,' ');
 export const sentence=s=>{const t=oneLine(s);return t&&!/[.!?]$/.test(t)?t+'.':t};
 export function pairTexts(rows){
- if(!rows.length||rows.some(r=>!validResponse(r.implementation)))return {implementation:'',response:''};
- return {implementation:rows.map((r,i)=>`${i+1}. ${sentence(r.implementation)}`).join('\n'),response:rows.every(r=>validResponse(r.response))?rows.map((r,i)=>`${i+1}. ${oneLine(r.response)}`).join('\n'):''};
+ if(!rows.length||rows.some(r=>!validResponse(r.implementation)||('time' in r&&!validTime(r.time))))return {implementation:'',response:''};
+ return {implementation:rows.map((r,i)=>`${r.time??(i+1+'.')} ${sentence(r.implementation)}`).join('\n'),response:rows.every(r=>validResponse(r.response))?rows.map((r,i)=>`${r.time??(i+1+'.')} ${oneLine(r.response)}`).join('\n'):''};
 }
 export function actionText(actions,state,format='implementation'){if(!['implementation','response'].includes(format))return '';const rows=actions.filter(a=>state[a.id]?.done).map(a=>({...a,response:state[a.id].response}));return pairTexts(rows)[format]}
 // Offline reference search. Related conditions are not diagnostic evidence.
@@ -49,7 +50,7 @@ export const newOutcome=()=>({count:'',length:'',unit:'jam',selected:{},targets:
 export function setIndicator(o,v,i,selected){v.selected[i]=selected;if(selected && !Object.hasOwn(v.targets,i))v.targets[i]='';if(!selected){delete v.targets[i]}}
 export function outcomeText(c,d,s){const parts=[];for(const k of d.outcomes){const o=c.outcomes[k],v=s.outcomes[k];if(!v)continue;const chosen=o.indicators.map((x,i)=>({x,i})).filter(({i})=>v.selected[i]);const extra=clean(v.extra);if(!chosen.length&&!extra)continue;if(!/^\d+$/.test(clean(v.count))||Number(v.count)<=0||!/^\d+(?:[.,]\d+)?$/.test(clean(v.length))||Number(v.length.replace(',','.'))<=0||!['menit','jam','hari'].includes(v.unit)||chosen.some(({i})=>!validResponse(v.targets[i]))||(extra&&!validResponse(extra)))return '';const items=chosen.map(({x,i})=>`${x.name}: ${clean(v.targets[i])}`);if(extra)items.push(extra);parts.push(`Setelah dilakukan tindakan keperawatan selama ${clean(v.count)} x ${clean(v.length)} ${v.unit}, maka ${o.name.toLocaleLowerCase('id-ID')} ${o.direction}, dengan kriteria hasil:\n\n`+items.map(x=>'- '+x).join('\n'))}return parts.join('\n\n')}
 export const plannedActions=(c,d,s)=>actionsFor(c,d).filter(a=>s.plans[a.id]);
-export function setPlan(s,id,selected){s.plans[id]=selected;if(!selected)delete s.actions[id];s.confirm=false}
+export function setPlan(s,id,selected){s.plans[id]=selected;if(!selected){delete s.actions[id];s.custom=s.custom.filter(a=>a.repeatOf!==id);}s.confirm=false}
 export function planText(c,d,s){const a=plannedActions(c,d,s);return [...new Set(a.map(x=>x.intervention))].map(name=>name+':\n'+groups.flatMap(g=>a.filter(x=>x.intervention===name&&x.group===g)).map(x=>'- '+x.plan).join('\n')).join('\n\n')}
 // Runtime-only state; never serialized into the content catalog or localStorage.
 export function setSpecialization(d,s,value){const next=d.specializations?.some(x=>x.label===value)?value:'';if((s.specialization||'')!==next){s.specialization=next;s.signs=(s.signs||[]).filter(x=>x!==d.specializationEvidence);s.confirm=false;}return s;}
@@ -57,14 +58,14 @@ export const newDiagnosisState=()=>({causes:[],signs:[],specialization:'',topic:
 export const newCustomState=()=>({custom:[],confirm:false});
 export function customAction(id){return {id,implementation:'',response:'',done:false}}
 export function rowsFor(c,d,s,scope){
- const standard=d?plannedActions(c,d,s).filter(a=>s.actions[a.id]?.done).map(a=>({key:scope+'/siki/'+a.id,id:a.id,scope,implementation:a.implementation,response:s.actions[a.id].response,confirmed:s.confirm,custom:false})):[];
- return standard.concat((s.custom||[]).filter(a=>a.done).map(a=>({key:scope+'/custom/'+a.id,id:a.id,scope,implementation:a.implementation,response:a.response,confirmed:s.confirm,custom:true})));
+ const standard=d?plannedActions(c,d,s).filter(a=>s.actions[a.id]?.done).map(a=>({key:scope+'/siki/'+a.id,id:a.id,scope,implementation:a.implementation,response:s.actions[a.id].response,time:s.actions[a.id].time||'',confirmed:s.confirm,custom:false})):[];
+ return standard.concat((s.custom||[]).filter(a=>a.done).map(a=>({key:scope+'/custom/'+a.id,id:a.id,scope,implementation:a.implementation,response:a.response,time:a.time||'',confirmed:s.confirm,custom:true})));
 }
 export function orderedRows(rows,order){const positions=new Map(order.map((k,i)=>[k,i]));return [...rows].sort((a,b)=>(positions.get(a.key)??Infinity)-(positions.get(b.key)??Infinity))}
 export function syncOrder(order,rows){const keys=new Set(rows.map(r=>r.key));const result=order.filter(k=>keys.has(k));for(const k of keys)if(!result.includes(k))result.push(k);return result}
 export function moveRow(order,visible,key,delta){const i=visible.indexOf(key),j=i+delta;if(i<0||j<0||j>=visible.length)return [...order];const result=[...order],a=result.indexOf(key),b=result.indexOf(visible[j]);if(a>=0&&b>=0)[result[a],result[b]]=[result[b],result[a]];return result}
-export function duplicateKeys(rows){const counts=new Map();for(const r of rows){const k=clean(r.implementation).toLocaleLowerCase('id-ID').replace(/[.!?]+$/,'');if(k)counts.set(k,(counts.get(k)||0)+1)}return new Set(rows.filter(r=>(counts.get(clean(r.implementation).toLocaleLowerCase('id-ID').replace(/[.!?]+$/,''))||0)>1).map(r=>r.key))}
-export function signature(rows){return JSON.stringify(rows.map(r=>[r.key,clean(r.implementation),clean(r.response)]))}
+export function duplicateKeys(rows){const counts=new Map();for(const r of rows){const k=clean(r.implementation).toLocaleLowerCase('id-ID').replace(/[.!?]+$/,'')+(r.time?'@'+r.time:'');if(k)counts.set(k,(counts.get(k)||0)+1)}return new Set(rows.filter(r=>(counts.get(clean(r.implementation).toLocaleLowerCase('id-ID').replace(/[.!?]+$/,'')+(r.time?'@'+r.time:''))||0)>1).map(r=>r.key))}
+export function signature(rows){return JSON.stringify(rows.map(r=>[r.key,r.time,clean(r.implementation),clean(r.response)]))}
 export function copyState(previous,rows,part){const sig=signature(rows),p=previous||{};let stale=!!p.stale||['implementation','response'].some(k=>p[k]!==undefined&&p[k]!==sig);const next={...p,stale};if(part)next[part]=sig;if(next.implementation===sig&&next.response===sig)next.stale=false;return next}
 export function workspaceTexts(c,entries,rows){const dx=[],out=[],plan=[],missing={dx:[],outcome:[],plan:[]};for(const [code,s] of entries){const d=c.diagnoses.find(x=>x.code===code);if(!d)continue;for(const [k,v,arr] of [['dx',diagnosisText(d,s),dx],['outcome',outcomeText(c,d,s),out],['plan',planText(c,d,s),plan]]){if(!v)missing[k].push(d.name);else arr.push(k==='dx'?v:d.name+'\n'+v)}}const numbered=a=>a.map((v,i)=>`${i+1}. ${v}`).join('\n\n');return {dx:missing.dx.length?'':numbered(dx),outcome:missing.outcome.length?'':numbered(out),plan:missing.plan.length?'':numbered(plan),missing,...pairTexts(rows)}}
 
