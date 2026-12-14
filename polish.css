@@ -302,3 +302,11 @@ body>.app-header .institution small{font-size:.66rem}
 /* Respect actual editor width rather than viewport for instrument subfields. */
 .live-editor .assessment-instrument-row .instrument-fields{grid-template-columns:minmax(0,1fr)}
 @container (min-width:520px){.live-editor .assessment-instrument-row .instrument-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* 012: objective hierarchy; exact plain-text clipboard stays unchanged. */
+.preview.objective-formatted{white-space:normal;overflow-wrap:anywhere}
+.objective-6b-section,.objective-other{display:block;margin-block-end:.85em}
+.objective-6b-section:last-child,.objective-other:last-child{margin-block-end:0}
+.objective-6b-title{display:block;font-weight:700;margin-block-end:.35em}
+.objective-6b-body{display:block;padding-inline-start:1em;white-space:pre-wrap;overflow-wrap:anywhere}
+.objective-other{white-space:pre-wrap}

@@ -117,7 +117,6 @@ export const tools=[
       "minutes": "0",
       "factor": "20"
     },
-    "sourceReview": "Telaah sumber 9 Desember 2026 · QA",
     "version": "Referensi instrumen",
     "status": "qa"
   },
@@ -190,7 +189,6 @@ export const tools=[
       "minutes": "0",
       "factor": "20"
     },
-    "sourceReview": "Telaah sumber 9 Desember 2026 · QA",
     "version": "Referensi instrumen",
     "status": "qa"
   },
@@ -251,7 +249,6 @@ export const tools=[
       "drops": "20",
       "factor": "20"
     },
-    "sourceReview": "Telaah sumber 9 Desember 2026 · QA",
     "version": "Referensi instrumen",
     "status": "qa"
   },
@@ -304,12 +301,12 @@ export const tools=[
       "hours": "8",
       "minutes": "0"
     },
-    "sourceReview": "Telaah sumber 9 Desember 2026 · QA",
     "version": "Referensi instrumen",
     "status": "qa"
   },
   {
     "id": "gcs",
+    "attribution": "Glasgow Coma Scale — University of Glasgow dan Sir Graham Teasdale.",
     "group": "gcs",
     "name": "Glasgow Coma Scale",
     "description": "Menilai respons mata, verbal dan motorik.",
@@ -421,7 +418,6 @@ export const tools=[
       "v": "5",
       "motor": "6"
     },
-    "sourceReview": "Telaah sumber 9 Desember 2026 · QA",
     "version": "Referensi instrumen",
     "status": "qa"
   },
@@ -431,7 +427,7 @@ export const tools=[
     "name": "Norton Scale",
     "description": "Menilai lima domain risiko luka tekan.",
     "formula": "Jumlah lima domain 1–4, total 5–20. Skor ≤14 menandakan risiko menurut acuan AHRQ.",
-    "limit": "Tidak menggantikan pemeriksaan kulit dan faktor risiko lain. Skor >14 tidak menyingkirkan risiko; kategori lokal bertingkat tidak tersedia.",
+    "limit": "Tidak menggantikan pemeriksaan kulit dan faktor risiko lain. Skor >14 tidak menyingkirkan risiko.",
     "refs": [
       {
         "title": "AHRQ — Tools and Resources, Norton Scale",
@@ -562,10 +558,9 @@ export const tools=[
       "mobility": "2",
       "continence": "3"
     },
-    "sourceReview": "Telaah sumber 9 Desember 2026 · QA",
     "version": "Referensi instrumen",
     "status": "qa",
-    "review": "AHRQ menampilkan instrumen dengan izin pemegang hak. Izin distribusi digital Ruang Ners belum terkonfirmasi; QA lokal saja."
+    "attribution": "Norton D, McLaren R, Exton-Smith AN (1962). An investigation of geriatric nursing problems in the hospital. Hak cipta: Centre for Policy on Ageing."
   },
   {
     "id": "abg",
@@ -677,7 +672,6 @@ export const tools=[
       "co2": "30",
       "hco3": "14"
     },
-    "sourceReview": "Telaah ulang R6 · Merck Manual Professional Edition · QA",
     "version": "Merck Manual Professional Edition",
     "status": "qa"
   },
@@ -758,7 +752,6 @@ export const tools=[
       "kind": "urea",
       "nitrogen": "30"
     },
-    "sourceReview": "Telaah sumber 9 Desember 2026 · QA",
     "version": "Referensi instrumen",
     "status": "qa"
   },
@@ -807,7 +800,7 @@ export const tools=[
           ],
           [
             "-1",
-            "−1 — kontak mata terhadap suara >10 detik"
+            "−1 — kontak mata terhadap suara ≥10 detik"
           ],
           [
             "-2",
@@ -831,10 +824,9 @@ export const tools=[
     "example": {
       "score": "-1"
     },
-    "sourceReview": "Telaah sumber 9 Desember 2026 · QA",
     "version": "Referensi instrumen",
     "status": "qa",
-    "review": "Rujukan Sessler 2002 dan Ely 2003; verifikasi izin distribusi digital."
+    "attribution": "Richmond Agitation-Sedation Scale (RASS), Sessler et al. (2002). Hak cipta: Virginia Commonwealth University."
   },
   {
     "id": "map",
@@ -873,7 +865,6 @@ export const tools=[
       "sbp": "120",
       "dbp": "80"
     },
-    "sourceReview": "Telaah sumber 9 Desember 2026 · QA",
     "version": "Referensi instrumen",
     "status": "qa"
   },
@@ -918,7 +909,6 @@ export const tools=[
       "weight": "65",
       "height": "165"
     },
-    "sourceReview": "Telaah sumber 9 Desember 2026 · QA",
     "version": "Referensi instrumen",
     "status": "qa"
   },
@@ -973,10 +963,9 @@ export const tools=[
       "partial": "10",
       "total": "6"
     },
-    "sourceReview": "Telaah sumber 9 Desember 2026 · QA",
     "version": "Referensi instrumen",
     "status": "qa",
-    "review": "Rujukan pembelajaran manajemen keperawatan; bukan standar jumlah minimal legal atau otomatis."
+    "attribution": "Metode Douglas — rujukan pembelajaran manajemen keperawatan."
   }
 ];
 groups.push(...enhancementGroups);
