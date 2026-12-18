@@ -679,8 +679,8 @@ export const tools=[
     "id": "osm",
     "group": "osm",
     "name": "Osmolalitas serum",
-    "description": "Menghitung osmolalitas total dan efektif (tonisitas).",
-    "formula": "Efektif = 2Na + glukosa/18; total = efektif + BUN/2,8 atau ureum/6 (mg/dL). Gap = nilai terukur − osmolalitas total hitung.",
+    "description": "Menghitung osmolalitas total serum.",
+    "formula": "Total = 2Na + glukosa/18 + BUN/2,8 atau ureum/6 (mg/dL). Gap = nilai terukur − osmolalitas total hitung.",
     "limit": "Gunakan natrium terukur (mmol/L), glukosa dan BUN/ureum mg/dL. Hasil hitung bukan hasil pengukuran laboratorium; tidak menilai solut lain atau terapi.",
     "refs": [
       {
@@ -970,6 +970,6 @@ export const tools=[
 ];
 groups.push(...enhancementGroups);
 tools.push(...enhancementTools);
-export const infusionFluids=['NaCl 0,9%','Ringer Laktat (RL)','D5%','D5% ½ NS','D5% NS','NaCl 0,45%','Ringer Asetat (RA)','Lainnya'];
+export const infusionFluids=['NaCl 0,9%','RL','D5%','Asering','Lainnya'];
 for(const t of tools.filter(t=>t.group==='infusion'))t.fields.unshift({key:'fluid',label:'Jenis cairan',type:'select',optional:true,options:infusionFluids.map(x=>[x,x])},{key:'fluidOther',label:'Nama cairan lainnya',type:'text',when:['fluid','Lainnya']});
 export const byTool=id=>tools.find(t=>t.id===id);

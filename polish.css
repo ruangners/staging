@@ -310,3 +310,13 @@ body>.app-header .institution small{font-size:.66rem}
 .objective-6b-title{display:block;font-weight:700;margin-block-end:.35em}
 .objective-6b-body{display:block;padding-inline-start:1em;white-space:pre-wrap;overflow-wrap:anywhere}
 .objective-other{white-space:pre-wrap}
+
+/* Clinical review is presentation-only; keep it separate from editable/copyable fields. */
+.clinical-review-notice{margin:.35rem 0 .5rem;padding:.4rem .65rem;border:1px solid var(--line,#cbdce8);border-inline-start:3px solid #b7791f;border-radius:8px;font-size:.83rem;line-height:1.5;min-width:0;max-width:100%;overflow-wrap:anywhere;background:var(--surface,#f7fafc);color:var(--text,#243447)}
+.clinical-review-notice summary{cursor:pointer;font-weight:600;color:inherit;overflow-wrap:anywhere;min-height:28px}
+.clinical-review-notice p{margin:.35rem 0;color:inherit}
+.dark .clinical-review-notice{background:#222c39;color:#e5edf7;border-color:#526476;border-inline-start-color:#eab85b}
+.plan-row:has(>.clinical-review-notice){flex-direction:column;align-items:stretch;gap:2px}
+
+/* 013 B18: shared assessment sound reference and small original plan. */
+.assessment-fields>.assessment-sound-pair{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;min-width:0}.assessment-sound-pair>.assessment-sound-shortcut{grid-column:1/-1;text-align:center}.rn-original-plan{display:block;color:var(--muted);margin:4px 0 8px;font-size:.82rem;overflow-wrap:anywhere}@media(max-width:750px){.assessment-fields>.assessment-sound-pair{grid-template-columns:minmax(0,1fr)}}
